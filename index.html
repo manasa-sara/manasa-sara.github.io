@@ -1,0 +1,33 @@
+﻿<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>manasa-sara — Work in Progress</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo+Black&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+:root{--y:#fcaf17;--k:#0b0b0b}
+body{min-height:100vh;background:var(--k);color:#fff;font-family:'Anton',Impact,sans-serif;display:flex;align-items:center;justify-content:center;overflow-x:hidden;
+background-image:radial-gradient(circle at 50% 45%,#2a1d05 0,#0b0b0b 65%)}
+body:before{content:"";position:fixed;inset:0;background:radial-gradient(#fcaf1722 1.2px,transparent 1.5px) 0 0/10px 10px;pointer-events:none}
+.stage{position:relative;width:min(92vw,980px);padding:6vh 0;text-align:center}
+.frame{position:relative;width:min(70vw,420px);aspect-ratio:3/4;margin:0 auto;background:var(--y);border:10px solid #fff;outline:4px solid var(--k);box-shadow:0 0 0 14px var(--k),0 25px 60px #000c;transform:rotate(-2.5deg);overflow:visible}
+.frame:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg,#0000 0 14px,#0001 14px 28px),radial-gradient(#0003 1px,transparent 1.5px) 0 0/6px 6px}
+.frame img{position:absolute;left:50%;bottom:-2px;width:112%;transform:translateX(-50%);filter:drop-shadow(0 10px 14px #0008)}
+.tag{position:absolute;top:-22px;left:-26px;background:#fff;color:var(--k);font-family:'Archivo Black';font-size:13px;letter-spacing:.2em;padding:6px 12px;transform:rotate(-6deg);z-index:3}
+h1{position:relative;z-index:2;margin-top:-34px;font-size:clamp(54px,13vw,150px);line-height:.88;text-transform:uppercase;letter-spacing:.01em;color:#fff;
+text-shadow:4px 4px 0 var(--k),-3px -3px 0 var(--k),3px -3px 0 var(--k),-3px 3px 0 var(--k),8px 8px 0 var(--y)}
+h1 span{color:var(--y);display:block}
+.wip{display:inline-block;margin-top:34px;background:var(--y);color:var(--k);font-size:clamp(18px,3.4vw,30px);letter-spacing:.18em;padding:10px 26px;transform:skew(-8deg);border:3px solid var(--k);box-shadow:6px 6px 0 #fff}
+p{margin-top:22px;font-family:'Archivo Black';font-size:12px;letter-spacing:.35em;color:#ffffffaa;text-transform:uppercase}
+a{color:var(--y);text-decoration:none;border-bottom:2px solid var(--y)}
+.bar{width:min(70vw,420px);height:8px;margin:26px auto 0;background:#fff2;overflow:hidden}
+.bar i{display:block;height:100%;width:62%;background:var(--y);animation:l 2.4s ease-in-out infinite alternate}
+@keyframes l{from{width:18%}to{width:88%}}
+</style></head><body>
+<main class="stage">
+  <div class="frame"><div class="tag">Coming soon</div><img src="assets/me.png" alt="Manasa Sara"></div>
+  <h1>Manasa<span>Sara</span></h1>
+  <div class="wip">Work in Progress</div>
+  <div class="bar"><i></i></div>
+  <p>Something big is loading &middot; <a href="https://github.com/manasa-sara">github/manasa-sara</a></p>
+</main></body></html>
