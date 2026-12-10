@@ -1,38 +1,48 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Manasa</title>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo+Black&display=swap" rel="stylesheet">
+<title>Manasa ♡</title>
+<link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Fredoka:wght@500;600&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0}
-:root{--y:#fcaf17;--k:#0b0b0b}
+:root{--ink:#2a1442;--pur:#7b4bd1;--lav:#d9c6ff;--pink:#ff8fc7;--yel:#ffe66d;--cream:#fff8e6}
 html,body{height:100%}
-body{height:100dvh;overflow:hidden;background:radial-gradient(circle at 50% 45%,#2a1d05 0,#0b0b0b 65%);color:#fff;font-family:'Anton',Impact,sans-serif;display:grid;place-items:center}
-body:before{content:"";position:fixed;inset:0;background:radial-gradient(#fcaf1722 1.2px,transparent 1.5px) 0 0/10px 10px;pointer-events:none}
-.stage{position:relative;height:100dvh;width:100%;max-width:1100px;padding:3vmin;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2.2vmin;text-align:center}
-.frame{position:relative;flex:0 1 auto;height:min(52dvh,calc(70vw*1.25));aspect-ratio:4/5;max-width:80vw;background:var(--y);border:clamp(5px,1.2vmin,10px) solid #fff;outline:3px solid var(--k);box-shadow:0 0 0 clamp(6px,1.4vmin,14px) var(--k),0 20px 50px #000c;transform:rotate(-2.5deg)}
-.frame:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg,#0000 0 14px,#0001 14px 28px),radial-gradient(#0003 1px,transparent 1.5px) 0 0/6px 6px}
-.frame img{position:absolute;left:50%;bottom:-2px;width:112%;transform:translateX(-50%);filter:drop-shadow(0 10px 14px #0008)}
-h1{position:relative;z-index:2;margin-top:-5vmin;font-size:clamp(44px,min(15vw,15dvh),170px);line-height:.9;text-transform:uppercase;color:#fff;
-text-shadow:3px 3px 0 var(--k),-2px -2px 0 var(--k),2px -2px 0 var(--k),-2px 2px 0 var(--k),6px 6px 0 var(--y)}
-.wip{background:var(--y);color:var(--k);font-size:clamp(13px,min(3.4vw,3.4dvh),30px);letter-spacing:.18em;padding:.4em 1.2em;transform:skew(-8deg);border:3px solid var(--k);box-shadow:5px 5px 0 #fff;white-space:nowrap}
-p{font-family:'Archivo Black';font-size:clamp(9px,1.6vmin,12px);letter-spacing:.3em;color:#ffffffaa;text-transform:uppercase}
-a{color:var(--y);text-decoration:none;border-bottom:2px solid var(--y)}
-.bar{width:min(70vw,360px);height:6px;background:#fff2;overflow:hidden}
-.bar i{display:block;height:100%;width:62%;background:var(--y);animation:l 2.4s ease-in-out infinite alternate}
-.info{display:flex;flex-direction:column;align-items:center;gap:2.2vmin}
-@keyframes l{from{width:18%}to{width:88%}}
+body{height:100dvh;overflow:hidden;font-family:'Fredoka',sans-serif;color:var(--ink);display:grid;place-items:center;
+background:radial-gradient(circle at 20% 15%,#ffffff55 0 12%,transparent 13%),radial-gradient(circle at 85% 85%,#ff8fc755 0 14%,transparent 15%),linear-gradient(160deg,#c9a9ff,#9d73e8 55%,#6d44bf)}
+body:before{content:"";position:fixed;inset:0;background:radial-gradient(#ffffff40 2px,transparent 2.5px) 0 0/26px 26px;pointer-events:none}
+.stage{position:relative;height:100dvh;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2.2dvh;padding:3vmin;text-align:center}
+.frame{position:relative;height:min(50dvh,calc(74vw*1.2));aspect-ratio:5/6;max-width:78vw;background:var(--yel);border:clamp(5px,1.1vmin,9px) solid var(--ink);border-radius:46% 46% 22px 22px/36% 36% 22px 22px;box-shadow:clamp(5px,1.2vmin,10px) clamp(5px,1.2vmin,10px) 0 var(--pink);animation:fl 3.6s ease-in-out infinite;
+background-image:radial-gradient(#ffffffaa 2px,transparent 2.5px),linear-gradient(#ffe66d,#ffd23f);background-size:16px 16px,100% 100%}
+.clip{position:absolute;inset:0;border-radius:inherit;overflow:hidden}
+.clip img{position:absolute;left:50%;bottom:-2px;width:118%;transform:translateX(-50%)}
+.bow{position:absolute;top:-3.2dvh;left:-3vmin;width:clamp(48px,11dvh,100px);z-index:3;transform:rotate(-18deg);filter:drop-shadow(2px 3px 0 var(--ink))}
+.sp{position:absolute;color:#fff;text-shadow:0 0 0 var(--ink),2px 2px 0 var(--ink);font-size:clamp(16px,3.4dvh,32px);animation:tw 2s ease-in-out infinite;z-index:4}
+.s1{top:6%;right:-9%}.s2{bottom:18%;left:-12%;animation-delay:.7s;color:var(--pink)}.s3{top:38%;right:-14%;animation-delay:1.3s;color:var(--yel)}
+h1{font-family:'Bagel Fat One',cursive;font-weight:400;font-size:clamp(46px,min(16vw,14dvh),150px);line-height:1;color:#fff;letter-spacing:.02em;
+-webkit-text-stroke:clamp(5px,1.1dvh,10px) var(--ink);paint-order:stroke fill;text-shadow:0 .07em 0 var(--pink)}
+h1 i{font-style:normal;color:var(--pink)}
+.wip{background:var(--cream);border:4px solid var(--ink);border-radius:999px;padding:.45em 1.3em;font-weight:600;font-size:clamp(14px,min(3.6vw,3.2dvh),26px);box-shadow:4px 4px 0 var(--ink);white-space:nowrap}
+.bar{width:min(62vw,300px);height:14px;border:3px solid var(--ink);border-radius:99px;background:var(--cream);overflow:hidden}
+.bar i{display:block;height:100%;width:60%;border-radius:99px;background:repeating-linear-gradient(45deg,var(--pink) 0 10px,#ffb8dd 10px 20px);animation:l 2.6s ease-in-out infinite alternate}
+p{font-weight:500;font-size:clamp(11px,1.9dvh,15px);color:#fff;text-shadow:1px 1px 0 var(--ink)}
+a{color:var(--yel);text-decoration:none;border-bottom:2px dotted var(--yel)}
+.info{display:flex;flex-direction:column;align-items:center;gap:2dvh}
+@keyframes fl{50%{transform:translateY(-1.2dvh) rotate(1deg)}}
+@keyframes tw{50%{transform:scale(.5) rotate(25deg);opacity:.6}}
+@keyframes l{from{width:20%}to{width:90%}}
 @media (orientation:landscape) and (max-height:600px){
- .stage{flex-direction:row;flex-wrap:wrap;align-content:center;gap:2vmin 5vw}
- .frame{height:78dvh;max-width:40vw}
-
- h1{margin-top:0}}
+ .stage{flex-direction:row;gap:6vw}.frame{height:76dvh;max-width:38vw}}
 </style></head><body>
 <main class="stage">
-  <div class="frame"><img src="assets/me.png" alt="Manasa"></div>
-  <div class="info"><h1>Manasa</h1>
-  <div class="wip">Work in Progress</div>
-  <div class="bar"><i></i></div>
-  <p>Something big is loading &middot; <a href="https://github.com/manasa-sara">github/manasa-sara</a></p></div>
+  <div class="frame">
+    <svg class="bow" viewBox="0 0 100 60"><path d="M50 30 8 6C2 4 0 10 2 16l8 14-8 14c-2 6 0 12 6 10l42-24z" fill="#ff8fc7" stroke="#2a1442" stroke-width="4" stroke-linejoin="round"/><path d="M50 30 92 6c6-2 8 4 6 10l-8 14 8 14c2 6 0 12-6 10L50 30z" fill="#ff8fc7" stroke="#2a1442" stroke-width="4" stroke-linejoin="round"/><circle cx="50" cy="30" r="9" fill="#2a1442"/><circle cx="46.5" cy="28" r="2" fill="#fff"/><circle cx="53.5" cy="28" r="2" fill="#fff"/></svg>
+    <span class="sp s1">✦</span><span class="sp s2">♡</span><span class="sp s3">✧</span>
+    <div class="clip"><img src="assets/me.png" alt="Manasa"></div>
+  </div>
+  <div class="info">
+    <h1>Manasa<i>♡</i></h1>
+    <div class="wip">✧ work in progress ✧</div>
+    <div class="bar"><i></i></div>
+    <p>cute things loading… · <a href="https://github.com/manasa-sara">github/manasa-sara</a></p>
+  </div>
 </main></body></html>
-
