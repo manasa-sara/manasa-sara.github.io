@@ -46,19 +46,21 @@ p{font-size:clamp(11px,calc(var(--u)*1.7),15px);color:#5a4b3c}
 a{color:var(--red);text-decoration:none;border-bottom:1.5px dashed var(--red)}
 
 @media (max-aspect-ratio:3/4){.m1{left:3vw;top:5dvh}.m2{right:3vw;top:6dvh}.m3{left:3vw;bottom:5dvh}.m4{right:3vw;bottom:4dvh}.mini{width:calc(var(--u)*11)}}
-@media (orientation:landscape) and (max-height:560px){.leaf,.bug{display:none}.stage{flex-direction:row;gap:6vw}.hero{width:auto;height:80dvh}.info{align-items:flex-start}.mini{display:none}}
+@media (orientation:landscape) and (max-height:560px){.leaf,.stage{flex-direction:row;gap:6vw}.hero{width:auto;height:80dvh}.info{align-items:flex-start}.mini{display:none}}
 
 .hw{position:relative}
 .deco{position:absolute;pointer-events:none;z-index:5}
 .tape{left:50%;top:calc(var(--u)*-2.2);width:calc(var(--u)*14);height:calc(var(--u)*3.6);transform:translateX(-50%) rotate(-4deg);background:repeating-linear-gradient(90deg,#8d9a6cdd 0 8px,#a9b585dd 8px 16px);box-shadow:0 1px 2px #0002;clip-path:polygon(3% 0,97% 4%,100% 50%,96% 100%,2% 96%,0 50%)}
 .post{right:calc(var(--u)*-11);top:calc(var(--u)*7);width:calc(var(--u)*15);opacity:.75;mix-blend-mode:multiply;transform:rotate(-12deg)}
 .sk{width:calc(var(--u)*4.5);animation:tw 2.8s ease-in-out infinite}
-.leaf{position:fixed;width:calc(var(--u)*22);z-index:0;pointer-events:none}
+.lsvg{display:block;width:100%}.leaf{position:fixed;width:calc(var(--u)*22);z-index:0;pointer-events:none}
 .lf1{left:calc(var(--u)*-6);top:calc(var(--u)*-5);transform:rotate(140deg)}
 .lf2{right:calc(var(--u)*-5);bottom:calc(var(--u)*-6);transform:rotate(-35deg)}
 .lf3{left:calc(var(--u)*-3);bottom:calc(var(--u)*24);width:calc(var(--u)*12);transform:rotate(60deg)}
-.bug{position:fixed;z-index:6;pointer-events:none;animation:crawl 6s ease-in-out infinite}
 @keyframes crawl{50%{transform:translate(4px,-3px) rotate(8deg)}}
+.bug{position:absolute;left:50%;top:0;width:24%;margin-left:-12%;z-index:2;animation:walk 7s ease-in-out infinite}
+.b2{width:22%;margin-left:-11%;animation-duration:9s;animation-delay:1s}
+@keyframes walk{0%{transform:translateY(300%) rotate(0)}40%{transform:translateY(60%) rotate(0)}48%{transform:translateY(60%) rotate(180deg)}50%{transform:translateY(60%) rotate(180deg)}95%{transform:translateY(320%) rotate(180deg)}100%{transform:translateY(300%) rotate(360deg)}}
 .stage>*{z-index:2}
 .wide{display:none}
 @media (min-aspect-ratio:4/3){.wide{display:block}}
@@ -71,9 +73,9 @@ a{color:var(--red);text-decoration:none;border-bottom:1.5px dashed var(--red)}
 <pattern id="st" width="34" height="34" patternUnits="userSpaceOnUse"><path d="M9 2l2.2 5 5.4.4-4.1 3.5 1.3 5.3L9 13.4 4.2 16.2l1.3-5.3L1.4 7.4l5.4-.4z" fill="#7a1d18" transform="rotate(12 9 9)"/><path d="M26 19l2.2 5 5.4.4-4.1 3.5 1.3 5.3-4.8-2.8-4.8 2.8 1.3-5.3-4.1-3.5 5.4-.4z" fill="#7a1d18" transform="rotate(-15 26 26)"/></pattern>
 </defs></svg>
 <main class="stage">
-<svg class="leaf lf1" viewBox="0 0 100 140"><path d="M50 136C8 100 0 48 50 4c50 44 42 96 0 132z" fill="#3d6b45"/><path d="M50 136C8 100 0 48 50 4z" fill="#ffffff14"/><path d="M50 134V14M50 50l-16-12M50 72l18-14M50 94l-20-14M50 112l16-12" stroke="#1f3624" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg><svg class="leaf lf2" viewBox="0 0 100 140"><path d="M50 136C8 100 0 48 50 4c50 44 42 96 0 132z" fill="#2f5a3a"/><path d="M50 136C8 100 0 48 50 4z" fill="#ffffff14"/><path d="M50 134V14M50 50l-16-12M50 72l18-14M50 94l-20-14M50 112l16-12" stroke="#1f3624" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg><svg class="leaf lf3" viewBox="0 0 100 140"><path d="M50 136C8 100 0 48 50 4c50 44 42 96 0 132z" fill="#8d9a6c"/><path d="M50 136C8 100 0 48 50 4z" fill="#ffffff14"/><path d="M50 134V14M50 50l-16-12M50 72l18-14M50 94l-20-14M50 112l16-12" stroke="#1f3624" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg><svg class="bug" viewBox="0 0 40 40" style="width:calc(var(--u)*5);left:calc(var(--u)*9);top:calc(var(--u)*7)"><circle cx="20" cy="9" r="6" fill="#1a1410"/><circle cx="20" cy="22" r="13" fill="#c4362c"/><path d="M20 9v26" stroke="#1a1410" stroke-width="2"/><g fill="#1a1410"><circle cx="13" cy="18" r="2.6"/><circle cx="27" cy="18" r="2.6"/><circle cx="12" cy="27" r="2.3"/><circle cx="28" cy="27" r="2.3"/></g><circle cx="15" cy="15" r="2" fill="#fff8"/></svg>
-<svg class="bug" viewBox="0 0 40 50" style="width:calc(var(--u)*5);right:calc(var(--u)*8);bottom:calc(var(--u)*9);animation-delay:2s"><g stroke="#1a1410" stroke-width="2" fill="none" stroke-linecap="round"><path d="M16 12l-6-9M24 12l6-9M10 24H3M30 24h7M11 33l-7 5M29 33l7 5"/></g><ellipse cx="20" cy="14" rx="7" ry="5" fill="#1a1410"/><ellipse cx="20" cy="30" rx="11" ry="15" fill="#1a1410"/><path d="M20 16v28" stroke="#4a4038" stroke-width="1.5"/><ellipse cx="15" cy="25" rx="2" ry="5" fill="#ffffff30"/></svg>
-
+<div class="leaf lf1"><svg class="lsvg" viewBox="0 0 100 140"><path d="M50 136C8 100 0 48 50 4c50 44 42 96 0 132z" fill="#3d6b45"/><path d="M50 136C8 100 0 48 50 4z" fill="#ffffff14"/><path d="M50 134V14M50 50l-16-12M50 72l18-14M50 94l-20-14M50 112l16-12" stroke="#1f3624" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg><svg class="bug b1" viewBox="0 0 40 40"><circle cx="20" cy="9" r="6" fill="#1a1410"/><circle cx="20" cy="22" r="13" fill="#c4362c"/><path d="M20 9v26" stroke="#1a1410" stroke-width="2"/><g fill="#1a1410"><circle cx="13" cy="18" r="2.6"/><circle cx="27" cy="18" r="2.6"/><circle cx="12" cy="27" r="2.3"/><circle cx="28" cy="27" r="2.3"/></g><circle cx="15" cy="15" r="2" fill="#fff8"/></svg>
+</div><div class="leaf lf2"><svg class="lsvg" viewBox="0 0 100 140"><path d="M50 136C8 100 0 48 50 4c50 44 42 96 0 132z" fill="#2f5a3a"/><path d="M50 136C8 100 0 48 50 4z" fill="#ffffff14"/><path d="M50 134V14M50 50l-16-12M50 72l18-14M50 94l-20-14M50 112l16-12" stroke="#1f3624" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg><svg class="bug b2" viewBox="0 0 40 50"><g stroke="#1a1410" stroke-width="2" fill="none" stroke-linecap="round"><path d="M16 12l-6-9M24 12l6-9M10 24H3M30 24h7M11 33l-7 5M29 33l7 5"/></g><ellipse cx="20" cy="14" rx="7" ry="5" fill="#1a1410"/><ellipse cx="20" cy="30" rx="11" ry="15" fill="#1a1410"/><path d="M20 16v28" stroke="#4a4038" stroke-width="1.5"/><ellipse cx="15" cy="25" rx="2" ry="5" fill="#ffffff30"/></svg>
+</div><svg class="leaf lf3" viewBox="0 0 100 140"><path d="M50 136C8 100 0 48 50 4c50 44 42 96 0 132z" fill="#8d9a6c"/><path d="M50 136C8 100 0 48 50 4z" fill="#ffffff14"/><path d="M50 134V14M50 50l-16-12M50 72l18-14M50 94l-20-14M50 112l16-12" stroke="#1f3624" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>
   <div class="stamp mini m5 wide"><div class="art sage"><svg viewBox="0 0 80 100" width="100%" height="100%"><g fill="#f7efdc"><path d="M40 22c1 10 4 13 14 14-10 1-13 4-14 14-1-10-4-13-14-14 10-1 13-4 14-14z"/><path d="M20 60c.6 5 2 6.5 7 7-5 .5-6.4 2-7 7-.6-5-2-6.5-7-7 5-.5 6.4-2 7-7z"/><path d="M60 62c.6 5 2 6.5 7 7-5 .5-6.4 2-7 7-.6-5-2-6.5-7-7 5-.5 6.4-2 7-7z"/></g><text x="40" y="92" text-anchor="middle" font-family="Mochiy Pop One" font-size="8" fill="#2f4a35">きらきら</text></svg></div></div>
   <div class="stamp mini m6 wide"><div class="art" style="background:#2c3450;background-image:linear-gradient(90deg,#f7efdc22 50%,transparent 50%),linear-gradient(#f7efdc22 50%,transparent 50%);background-size:14px 14px"><svg viewBox="0 0 80 100" width="100%" height="100%"><path d="M40 70C18 54 16 40 24 33c6-5 13-2 16 4 3-6 10-9 16-4 8 7 6 21-16 37z" fill="#cf5a4f" stroke="#f7efdc" stroke-width="2"/><text x="40" y="90" text-anchor="middle" font-family="Mochiy Pop One" font-size="8" fill="#f7efdc">すき</text></svg></div></div>
   <div class="stamp mini m1"><div class="art plaid"></div></div>
@@ -94,7 +96,7 @@ a{color:var(--red);text-decoration:none;border-bottom:1.5px dashed var(--red)}
 
   <div class="info">
     <h1>Manasa</h1>
-    <div class="ticket"><span>✦ work in progress</span></div>
+    <div class="ticket"><span>work in progress</span></div>
     <p>coming together slowly · <a href="https://github.com/manasa-sara">github/manasa-sara</a></p>
   </div>
 </main></body></html>
