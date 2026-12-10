@@ -2,47 +2,55 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Manasa ♡</title>
-<link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Fredoka:wght@500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Chewy&family=Quicksand:wght@600;700&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0}
-:root{--ink:#2a1442;--pur:#7b4bd1;--lav:#d9c6ff;--pink:#ff8fc7;--yel:#ffe66d;--cream:#fff8e6}
+:root{--ink:#4a2a6b;--pink:#ffb3d9;--hot:#ff6fb5;--lav:#e4d4ff;--yel:#ffe680}
 html,body{height:100%}
-body{height:100dvh;overflow:hidden;font-family:'Fredoka',sans-serif;color:var(--ink);display:grid;place-items:center;
-background:radial-gradient(circle at 20% 15%,#ffffff55 0 12%,transparent 13%),radial-gradient(circle at 85% 85%,#ff8fc755 0 14%,transparent 15%),linear-gradient(160deg,#c9a9ff,#9d73e8 55%,#6d44bf)}
-body:before{content:"";position:fixed;inset:0;background:radial-gradient(#ffffff40 2px,transparent 2.5px) 0 0/26px 26px;pointer-events:none}
-.stage{position:relative;height:100dvh;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2.2dvh;padding:3vmin;text-align:center}
-.frame{position:relative;height:min(50dvh,calc(74vw*1.2));aspect-ratio:5/6;max-width:78vw;background:var(--yel);border:clamp(5px,1.1vmin,9px) solid var(--ink);border-radius:46% 46% 22px 22px/36% 36% 22px 22px;box-shadow:clamp(5px,1.2vmin,10px) clamp(5px,1.2vmin,10px) 0 var(--pink);animation:fl 3.6s ease-in-out infinite;
-background-image:radial-gradient(#ffffffaa 2px,transparent 2.5px),linear-gradient(#ffe66d,#ffd23f);background-size:16px 16px,100% 100%}
-.clip{position:absolute;inset:0;border-radius:inherit;overflow:hidden}
-.clip img{position:absolute;left:50%;bottom:-2px;width:118%;transform:translateX(-50%)}
-.bow{position:absolute;top:-3.2dvh;left:-3vmin;width:clamp(48px,11dvh,100px);z-index:3;transform:rotate(-18deg);filter:drop-shadow(2px 3px 0 var(--ink))}
-.sp{position:absolute;color:#fff;text-shadow:0 0 0 var(--ink),2px 2px 0 var(--ink);font-size:clamp(16px,3.4dvh,32px);animation:tw 2s ease-in-out infinite;z-index:4}
-.s1{top:6%;right:-9%}.s2{bottom:18%;left:-12%;animation-delay:.7s;color:var(--pink)}.s3{top:38%;right:-14%;animation-delay:1.3s;color:var(--yel)}
-h1{font-family:'Bagel Fat One',cursive;font-weight:400;font-size:clamp(46px,min(16vw,14dvh),150px);line-height:1;color:#fff;letter-spacing:.02em;
--webkit-text-stroke:clamp(5px,1.1dvh,10px) var(--ink);paint-order:stroke fill;text-shadow:0 .07em 0 var(--pink)}
-h1 i{font-style:normal;color:var(--pink)}
-.wip{background:var(--cream);border:4px solid var(--ink);border-radius:999px;padding:.45em 1.3em;font-weight:600;font-size:clamp(14px,min(3.6vw,3.2dvh),26px);box-shadow:4px 4px 0 var(--ink);white-space:nowrap}
-.bar{width:min(62vw,300px);height:14px;border:3px solid var(--ink);border-radius:99px;background:var(--cream);overflow:hidden}
-.bar i{display:block;height:100%;width:60%;border-radius:99px;background:repeating-linear-gradient(45deg,var(--pink) 0 10px,#ffb8dd 10px 20px);animation:l 2.6s ease-in-out infinite alternate}
-p{font-weight:500;font-size:clamp(11px,1.9dvh,15px);color:#fff;text-shadow:1px 1px 0 var(--ink)}
-a{color:var(--yel);text-decoration:none;border-bottom:2px dotted var(--yel)}
-.info{display:flex;flex-direction:column;align-items:center;gap:2dvh}
-@keyframes fl{50%{transform:translateY(-1.2dvh) rotate(1deg)}}
-@keyframes tw{50%{transform:scale(.5) rotate(25deg);opacity:.6}}
-@keyframes l{from{width:20%}to{width:90%}}
+body{height:100dvh;overflow:hidden;font-family:'Quicksand',sans-serif;font-weight:700;color:var(--ink);display:grid;place-items:center;
+background:linear-gradient(180deg,#ffe3f3 0%,#efdcff 55%,#d7c4ff 100%)}
+body:before{content:"";position:fixed;inset:0;opacity:.55;pointer-events:none;
+background:radial-gradient(circle,#fff 0 3px,transparent 3.5px) 0 0/34px 34px,radial-gradient(circle,#ffb3d9 0 2px,transparent 2.5px) 17px 17px/34px 34px}
+.stage{position:relative;height:100dvh;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.6dvh;padding:2vmin;text-align:center;overflow:hidden}
+.hero{position:relative;height:min(46dvh,78vw);aspect-ratio:1;margin-top:5dvh}
+.disc{position:absolute;left:3%;right:3%;bottom:0;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff7c2,var(--yel));border:clamp(5px,1dvh,8px) solid #fff;box-shadow:0 0 0 clamp(3px,.6dvh,5px) var(--pink),0 12px 30px #b27be655}
+.me{position:absolute;inset:0;border-radius:0 0 50% 50%/0 0 50% 50%;overflow:hidden}
+.me img{position:absolute;left:0;bottom:0;width:100%}
+.ears{position:absolute;left:12%;top:-7%;width:76%;z-index:0;pointer-events:none}
+.bow{position:absolute;left:3%;top:-1%;width:30%;z-index:3;transform:rotate(-14deg);filter:drop-shadow(0 3px 0 #fff)}
+.mimi{position:absolute;right:-17%;bottom:-2%;width:34%;z-index:3;animation:bob 2.4s ease-in-out infinite}
+.kuro{position:absolute;left:-16%;bottom:6%;width:30%;z-index:3;animation:bob 2.8s ease-in-out infinite .5s}
+.f{position:absolute;color:#fff;text-shadow:0 2px 0 var(--hot);animation:tw 2.2s ease-in-out infinite;z-index:4;font-size:clamp(16px,3.4dvh,30px)}
+h1{font-family:'Chewy',cursive;font-weight:400;font-size:clamp(50px,min(17vw,13dvh),130px);line-height:1;color:#fff;letter-spacing:.03em;
+-webkit-text-stroke:clamp(6px,1.2dvh,10px) var(--hot);paint-order:stroke fill;text-shadow:0 .06em 0 #c2468f}
+.wip{background:#fff;border:3px solid var(--pink);border-radius:999px;padding:.4em 1.3em;font-size:clamp(13px,min(3.5vw,3dvh),24px);box-shadow:0 5px 0 var(--pink);white-space:nowrap}
+.bar{width:min(58vw,280px);height:14px;border-radius:99px;background:#fff;border:3px solid var(--pink);overflow:hidden}
+.bar i{display:block;height:100%;width:55%;border-radius:99px;background:repeating-linear-gradient(45deg,var(--hot) 0 9px,var(--pink) 9px 18px);animation:l 2.6s ease-in-out infinite alternate}
+p{font-size:clamp(11px,1.9dvh,15px);opacity:.85}
+a{color:var(--hot);text-decoration:none;border-bottom:2px dotted var(--hot)}
+.info{display:flex;flex-direction:column;align-items:center;gap:1.6dvh}
+@keyframes bob{50%{transform:translateY(-1.2dvh) rotate(-3deg)}}
+@keyframes tw{50%{transform:scale(.5) rotate(25deg);opacity:.5}}
+@keyframes l{from{width:18%}to{width:92%}}
 @media (orientation:landscape) and (max-height:600px){
- .stage{flex-direction:row;gap:6vw}.frame{height:76dvh;max-width:38vw}}
+ .stage{flex-direction:row;gap:6vw}.hero{height:72dvh;margin-top:6dvh}}
 </style></head><body>
 <main class="stage">
-  <div class="frame">
-    <svg class="bow" viewBox="0 0 100 60"><path d="M50 30 8 6C2 4 0 10 2 16l8 14-8 14c-2 6 0 12 6 10l42-24z" fill="#ff8fc7" stroke="#2a1442" stroke-width="4" stroke-linejoin="round"/><path d="M50 30 92 6c6-2 8 4 6 10l-8 14 8 14c2 6 0 12-6 10L50 30z" fill="#ff8fc7" stroke="#2a1442" stroke-width="4" stroke-linejoin="round"/><circle cx="50" cy="30" r="9" fill="#2a1442"/><circle cx="46.5" cy="28" r="2" fill="#fff"/><circle cx="53.5" cy="28" r="2" fill="#fff"/></svg>
-    <span class="sp s1">✦</span><span class="sp s2">♡</span><span class="sp s3">✧</span>
-    <div class="clip"><img src="assets/me.png" alt="Manasa"></div>
+  <div class="hero">
+    <svg class="ears" viewBox="0 0 100 50"><g stroke="#4a2a6b" stroke-width="3" stroke-linejoin="round"><path d="M6 48C0 24 4 6 14 2c10 2 20 18 24 46z" fill="#2b1b3d"/><path d="M94 48C100 24 96 6 86 2 76 4 66 20 62 48z" fill="#2b1b3d"/></g><path d="M11 40C8 24 10 12 14 9c6 4 12 14 15 31z" fill="#ff8ac4"/><path d="M89 40C92 24 90 12 86 9c-6 4-12 14-15 31z" fill="#ff8ac4"/></svg>
+    <div class="disc"></div>
+    <div class="me"><img src="assets/me.png" alt="Manasa"></div>
+    <svg class="bow" viewBox="0 0 100 60"><path d="M50 30 10 6C3 3 0 10 3 17l8 13-8 13c-3 7 0 14 7 11l40-24z" fill="#ff6fb5" stroke="#fff" stroke-width="4" stroke-linejoin="round"/><path d="M50 30 90 6c7-3 10 4 7 11l-8 13 8 13c3 7 0 14-7 11L50 30z" fill="#ff6fb5" stroke="#fff" stroke-width="4" stroke-linejoin="round"/><circle cx="50" cy="30" r="10" fill="#2b1b3d" stroke="#fff" stroke-width="3"/><circle cx="46" cy="28" r="2.2" fill="#fff"/><circle cx="54" cy="28" r="2.2" fill="#fff"/><path d="M46 35h8" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>
+    <!-- mimikyu -->
+    <svg class="mimi" viewBox="0 0 100 100"><path d="M22 95C14 62 22 30 50 24c28 6 36 38 28 71q-7-8-14 0-7-8-14 0-7-8-14 0-7-8-14 0z" fill="#ffdf55" stroke="#4a2a6b" stroke-width="4" stroke-linejoin="round"/><path d="M50 24 46 6l12 16z" fill="#2b1b3d" stroke="#4a2a6b" stroke-width="3" stroke-linejoin="round"/><circle cx="37" cy="54" r="4.5" fill="#2b1b3d"/><circle cx="63" cy="54" r="4.5" fill="#2b1b3d"/><circle cx="35.5" cy="52.5" r="1.4" fill="#fff"/><circle cx="61.5" cy="52.5" r="1.4" fill="#fff"/><path d="M38 66Q50 78 62 66" fill="none" stroke="#2b1b3d" stroke-width="3.5" stroke-linecap="round"/><circle cx="27" cy="64" r="5" fill="#ff7a7a" opacity=".8"/><circle cx="73" cy="64" r="5" fill="#ff7a7a" opacity=".8"/></svg>
+    <!-- kuromi head -->
+    <svg class="kuro" viewBox="0 0 100 100"><path d="M18 46C8 20 14 4 24 2c10 4 14 18 14 30zM82 46C92 20 86 4 76 2 66 6 62 20 62 32z" fill="#2b1b3d" stroke="#4a2a6b" stroke-width="3" stroke-linejoin="round"/><ellipse cx="50" cy="60" rx="38" ry="32" fill="#fff" stroke="#4a2a6b" stroke-width="4"/><path d="M14 52C16 28 34 20 50 20s34 8 36 32c-10-14-24-16-36-16S24 38 14 52z" fill="#2b1b3d"/><circle cx="36" cy="62" r="4.5" fill="#2b1b3d"/><circle cx="64" cy="62" r="4.5" fill="#2b1b3d"/><ellipse cx="50" cy="70" rx="4.5" ry="3.2" fill="#ff6fb5"/><path d="M44 76Q50 82 56 76" fill="none" stroke="#2b1b3d" stroke-width="3" stroke-linecap="round"/><circle cx="25" cy="72" r="5" fill="#ffb3d9"/><circle cx="75" cy="72" r="5" fill="#ffb3d9"/><path d="M50 26c-4-5-12 0-6 6l6 5 6-5c6-6-2-11-6-6z" fill="#ff6fb5" transform="translate(0 -4) scale(.9) translate(5.5 3)"/></svg>
+    <span class="f" style="top:4%;right:-2%">✦</span><span class="f" style="top:30%;left:-14%;animation-delay:.6s">♡</span><span class="f" style="top:10%;right:-18%;animation-delay:1.2s">✧</span>
   </div>
   <div class="info">
-    <h1>Manasa<i>♡</i></h1>
+    <h1>Manasa</h1>
     <div class="wip">✧ work in progress ✧</div>
     <div class="bar"><i></i></div>
-    <p>cute things loading… · <a href="https://github.com/manasa-sara">github/manasa-sara</a></p>
+    <p>something cute is loading… <a href="https://github.com/manasa-sara">github/manasa-sara</a></p>
   </div>
 </main></body></html>
