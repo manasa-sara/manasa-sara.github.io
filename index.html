@@ -1,102 +1,129 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#efe4cc">
 <title>Manasa</title>
 <link href="https://fonts.googleapis.com/css2?family=Mochiy+Pop+One&family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0}
-:root{--paper:#efe4cc;--cream:#f7efdc;--red:#b5332b;--red2:#cf5a4f;--green:#2f4a35;--sage:#8d9a6c;--navy:#2c3450;--mus:#d9a63a;--ink:#2a221c;--u:min(1dvh,1.6vw)}
+:root{--paper:#efe4cc;--cream:#f7efdc;--red:#b5332b;--red2:#cf5a4f;--green:#2f4a35;--sage:#8d9a6c;--navy:#2c3450;--mus:#d9a63a;--ink:#2a221c;
+  /* composition unit: the whole collage is drawn on a 60×100 board (portrait) or 150×100 board (landscape) */
+  --b:min(1dvh,calc(100vw/62))}
+@media (min-aspect-ratio:1/1){:root{--b:min(1dvh,calc(100vw/152))}}
 html,body{height:100%}
-body{height:100dvh;overflow:hidden;background:var(--paper);color:var(--ink);font-family:'Zen Maru Gothic',sans-serif;display:grid;place-items:center}
-body:after{content:"";position:fixed;inset:0;pointer-events:none;opacity:.35;mix-blend-mode:multiply;
+body{height:100dvh;overflow:hidden;background:var(--paper);color:var(--ink);font-family:'Zen Maru Gothic',sans-serif;display:grid;place-items:center;-webkit-tap-highlight-color:transparent}
+body:after{content:"";position:fixed;inset:0;pointer-events:none;opacity:.35;mix-blend-mode:multiply;z-index:50;
 background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .35 0 0 0 0 .25 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
-.stage{position:relative;width:100%;height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--u)*2.4)}
+
+.board{position:relative;width:calc(var(--b)*60);height:calc(var(--b)*100)}
+@media (min-aspect-ratio:1/1){.board{width:calc(var(--b)*150)}}
+.board>*{position:absolute}
 
 /* postage stamp */
-.stamp{--h:7px;position:relative;padding:calc(var(--h) + 6px);background:var(--cream);filter:drop-shadow(0 3px 2px #0002);
+.stamp{--h:max(4px,calc(var(--b)*.7));padding:calc(var(--h) + var(--b)*.6);background:var(--cream);filter:drop-shadow(0 2px 2px #0002);aspect-ratio:4/5;
 -webkit-mask:linear-gradient(#000 0 0) content-box,radial-gradient(circle at var(--h) var(--h),#0000 calc(var(--h)*.62),#000 calc(var(--h)*.66)) calc(var(--h)*-1) calc(var(--h)*-1)/calc(var(--h)*2) calc(var(--h)*2);
 -webkit-mask-composite:source-over;mask:linear-gradient(#000 0 0) content-box,radial-gradient(circle at var(--h) var(--h),#0000 calc(var(--h)*.62),#000 calc(var(--h)*.66)) calc(var(--h)*-1) calc(var(--h)*-1)/calc(var(--h)*2) calc(var(--h)*2);mask-composite:add}
-.art{position:relative;width:100%;height:100%;overflow:hidden;outline:2px solid #2a221c22;outline-offset:-5px}
+.art{position:relative;width:100%;height:100%;overflow:hidden;outline:2px solid #2a221c22;outline-offset:-4px}
+.art>svg{position:absolute;inset:0;width:100%;height:100%}
+.gingham{background-color:#e7b2a8;background-image:linear-gradient(90deg,#b5332b88 50%,transparent 50%),linear-gradient(#b5332b88 50%,transparent 50%);background-size:calc(var(--b)*2.4) calc(var(--b)*2.4)}
+.plaid{background-color:#8a8172;background-image:radial-gradient(circle,#8e1f1f 22%,transparent 26%),linear-gradient(90deg,#2c3450cc 0 28%,transparent 28% 78%,#2c3450 78% 86%,transparent 86%),linear-gradient(#2c3450cc 0 28%,transparent 28% 78%,#2c3450 78% 86%,transparent 86%);background-size:calc(var(--b)*3) calc(var(--b)*3);background-position:calc(var(--b)*1.5) calc(var(--b)*1.5),0 0,0 0}
+.navy{background:var(--navy)}.sage{background:var(--sage)}.red{background:var(--red)}.grey{background:#8f8a82}
+.navygh{background:#2c3450;background-image:linear-gradient(90deg,#f7efdc22 50%,transparent 50%),linear-gradient(#f7efdc22 50%,transparent 50%);background-size:calc(var(--b)*1.5) calc(var(--b)*1.5)}
 
-.gingham{background-color:#e7b2a8;background-image:linear-gradient(90deg,#b5332b88 50%,transparent 50%),linear-gradient(#b5332b88 50%,transparent 50%);background-size:22px 22px}
-.plaid{background-color:#8a8172;background-image:radial-gradient(circle,#8e1f1f 2.5px,transparent 3px),linear-gradient(90deg,#2c3450cc 0 8px,transparent 8px 22px,#2c3450 22px 24px,transparent 24px),linear-gradient(#2c3450cc 0 8px,transparent 8px 22px,#2c3450 22px 24px,transparent 24px);background-size:28px 28px,28px 28px,28px 28px;background-position:14px 14px,0 0,0 0}
-.stars{background-color:#8f8a82}
-.green{background:var(--green)}.sage{background:var(--sage)}.navy{background:var(--navy)}
-
-.hero{width:calc(var(--u)*40);aspect-ratio:4/5;transform:rotate(-3deg)}
-.hero img{position:absolute;left:50%;bottom:0;width:112%;transform:translateX(-50%);filter:saturate(.9) contrast(1.02) drop-shadow(0 0 0 var(--cream))}
-.hero .val{position:absolute;left:8px;top:6px;font-family:'Mochiy Pop One';color:var(--cream);font-size:calc(var(--u)*2.6);text-shadow:1px 1px 0 var(--red);z-index:2}
-.hero .jp{position:absolute;right:8px;top:8px;writing-mode:vertical-rl;font-family:'Mochiy Pop One';font-size:calc(var(--u)*2);color:var(--cream);background:var(--red);padding:6px 3px;border-radius:3px;z-index:2}
-
-.mini{position:absolute;width:calc(var(--u)*13);aspect-ratio:4/5}
-.mini svg,.mini .t{position:absolute;inset:0;margin:auto}
-.m1{left:max(4vw,calc(50% - var(--u)*62));top:10dvh;transform:rotate(-8deg)}.m2{right:max(4vw,calc(50% - var(--u)*62));top:14dvh;transform:rotate(7deg)}
-.m3{left:max(5vw,calc(50% - var(--u)*55));bottom:13dvh;transform:rotate(6deg)}.m4{right:max(5vw,calc(50% - var(--u)*58));bottom:10dvh;transform:rotate(-5deg)}
-.t{display:grid;place-items:center;font-family:'Mochiy Pop One';color:var(--cream);font-size:calc(var(--u)*3.6)}
-
-.spark{position:absolute;width:calc(var(--u)*3);fill:var(--mus);animation:tw 2.6s ease-in-out infinite}
+/* hero */
+.hero{width:100%;transform:rotate(-3deg)}
+.hero img{position:absolute;left:50%;bottom:0;width:112%;transform:translateX(-50%)}
+.val{position:absolute;left:calc(var(--b)*1.2);top:calc(var(--b)*.8);font-family:'Mochiy Pop One';color:var(--cream);font-size:calc(var(--b)*2.6);text-shadow:1px 1px 0 var(--red);z-index:2}
+.jp{position:absolute;right:calc(var(--b)*1.2);top:calc(var(--b)*1.2);writing-mode:vertical-rl;font-family:'Mochiy Pop One';font-size:calc(var(--b)*2);color:var(--cream);background:var(--red);padding:calc(var(--b)*.7) calc(var(--b)*.35);border-radius:3px;z-index:2}
+.tape{position:absolute;left:50%;top:calc(var(--b)*-2);width:35%;height:calc(var(--b)*3.6);transform:translateX(-50%) rotate(-4deg);background:repeating-linear-gradient(90deg,#8d9a6cdd 0 calc(var(--b)*.9),#a9b585dd calc(var(--b)*.9) calc(var(--b)*1.8));box-shadow:0 1px 2px #0002;clip-path:polygon(3% 0,97% 4%,100% 50%,96% 100%,2% 96%,0 50%);z-index:3}
+.post{position:absolute;width:40%;left:-20%;bottom:3%;opacity:.8;mix-blend-mode:multiply;transform:rotate(-10deg);z-index:3;pointer-events:none}
+.sk{position:absolute;width:calc(var(--b)*4.4);animation:tw 2.8s ease-in-out infinite;z-index:3}
 @keyframes tw{50%{transform:scale(.6) rotate(20deg)}}
 
-h1{font-family:'Mochiy Pop One';font-weight:400;font-size:clamp(40px,calc(var(--u)*9),110px);line-height:1;color:var(--red);letter-spacing:.04em;text-shadow:3px 3px 0 var(--cream),5px 5px 0 var(--green)}
-
-.ticket{display:flex;align-items:stretch;background:var(--cream);border:2px solid var(--green);color:var(--green);font-weight:700;font-size:clamp(12px,calc(var(--u)*2.1),20px);box-shadow:3px 3px 0 var(--green);transform:rotate(1deg)}
-.ticket>span{padding:.55em 1.1em;display:flex;align-items:center;gap:.5em;white-space:nowrap}
-.ticket .no{border-left:2px dashed var(--green);color:var(--red);font-family:'Mochiy Pop One';font-weight:400;letter-spacing:.08em}
-p{font-size:clamp(11px,calc(var(--u)*1.7),15px);color:#5a4b3c}
+/* text block */
+.info{left:0;right:0;display:flex;flex-direction:column;align-items:center;text-align:center;gap:calc(var(--b)*2);z-index:4}
+h1{font-family:'Mochiy Pop One';font-weight:400;line-height:1;color:var(--red);letter-spacing:.04em;text-shadow:.03em .03em 0 var(--cream),.055em .055em 0 var(--green)}
+.ticket{background:var(--cream);border:2px solid var(--green);color:var(--green);font-weight:700;padding:.5em 1.2em;box-shadow:3px 3px 0 var(--green);transform:rotate(1deg);white-space:nowrap}
+p{color:#5a4b3c;line-height:1.6}
 a{color:var(--red);text-decoration:none;border-bottom:1.5px dashed var(--red)}
 
-@media (max-aspect-ratio:3/4){.m1{left:3vw;top:5dvh}.m2{right:3vw;top:6dvh}.m3{left:3vw;bottom:5dvh}.m4{right:3vw;bottom:4dvh}.mini{width:calc(var(--u)*11)}}
-@media (orientation:landscape) and (max-height:560px){.leaf,.stage{flex-direction:row;gap:6vw}.hero{width:auto;height:80dvh}.info{align-items:flex-start}.mini{display:none}}
+/* leaves + bugs are pinned to the screen corners, outside the board */
+.leaf{position:fixed;z-index:0;pointer-events:none}
+.leaf>svg:first-child{display:block;width:100%}
+.bug{position:absolute;left:50%;top:0;width:24%;margin-left:-12%;animation:walk 8s ease-in-out infinite}
+.b2{width:22%;margin-left:-11%;animation-duration:10s;animation-delay:1.5s}
+@keyframes walk{0%{transform:translateY(300%)}40%{transform:translateY(60%)}46%,52%{transform:translateY(60%) rotate(180deg)}92%{transform:translateY(300%) rotate(180deg)}100%{transform:translateY(300%) rotate(360deg)}}
 
-.hw{position:relative}
-.deco{position:absolute;pointer-events:none;z-index:5}
-.tape{left:50%;top:calc(var(--u)*-2.2);width:calc(var(--u)*14);height:calc(var(--u)*3.6);transform:translateX(-50%) rotate(-4deg);background:repeating-linear-gradient(90deg,#8d9a6cdd 0 8px,#a9b585dd 8px 16px);box-shadow:0 1px 2px #0002;clip-path:polygon(3% 0,97% 4%,100% 50%,96% 100%,2% 96%,0 50%)}
-.post{right:calc(var(--u)*-11);top:calc(var(--u)*7);width:calc(var(--u)*15);opacity:.75;mix-blend-mode:multiply;transform:rotate(-12deg)}
-.sk{width:calc(var(--u)*4.5);animation:tw 2.8s ease-in-out infinite}
-.lsvg{display:block;width:100%}.leaf{position:fixed;width:calc(var(--u)*22);z-index:0;pointer-events:none}
-.lf1{left:calc(var(--u)*-6);top:calc(var(--u)*-5);transform:rotate(140deg)}
-.lf2{right:calc(var(--u)*-5);bottom:calc(var(--u)*-6);transform:rotate(-35deg)}
-.lf3{left:calc(var(--u)*-3);bottom:calc(var(--u)*24);width:calc(var(--u)*12);transform:rotate(60deg)}
-@keyframes crawl{50%{transform:translate(4px,-3px) rotate(8deg)}}
-.bug{position:absolute;left:50%;top:0;width:24%;margin-left:-12%;z-index:2;animation:walk 7s ease-in-out infinite}
-.b2{width:22%;margin-left:-11%;animation-duration:9s;animation-delay:1s}
-@keyframes walk{0%{transform:translateY(300%) rotate(0)}40%{transform:translateY(60%) rotate(0)}48%{transform:translateY(60%) rotate(180deg)}50%{transform:translateY(60%) rotate(180deg)}95%{transform:translateY(320%) rotate(180deg)}100%{transform:translateY(300%) rotate(360deg)}}
-.stage>*{z-index:2}
-.wide{display:none}
-@media (min-aspect-ratio:4/3){.wide{display:block}}
-.m5{left:calc(50% - var(--u)*44);top:40dvh;transform:rotate(-4deg);width:calc(var(--u)*11)}
-.m6{right:calc(50% - var(--u)*42);top:41dvh;transform:rotate(5deg);width:calc(var(--u)*11)}
-.info{display:flex;flex-direction:column;align-items:center;gap:calc(var(--u)*1.8)}
+/* ---------- PORTRAIT board 60×100 ---------- */
+.hw{left:calc(var(--b)*10);top:calc(var(--b)*14);width:calc(var(--b)*40);z-index:3}
+.info{top:calc(var(--b)*67)}
+h1{font-size:calc(var(--b)*9.5)}
+.ticket{font-size:max(12px,calc(var(--b)*2.5))}
+p{font-size:max(11px,calc(var(--b)*2))}
+p .br{display:block;height:0}
+.s-cat{left:calc(var(--b)*47);top:calc(var(--b)*0);width:calc(var(--b)*12);transform:rotate(8deg);z-index:4}
+.s-plaid{left:calc(var(--b)*1);top:calc(var(--b)*28);width:calc(var(--b)*12);transform:rotate(-9deg);z-index:2}
+.s-navy{left:calc(var(--b)*47.5);top:calc(var(--b)*46);width:calc(var(--b)*11);transform:rotate(7deg);z-index:2}
+.s-stars{left:calc(var(--b)*3);top:calc(var(--b)*86);width:calc(var(--b)*10.5);transform:rotate(-6deg)}
+.s-kira,.s-heart,.lf3{display:none}
+.lf1{width:calc(var(--b)*20);left:calc(var(--b)*-5);top:calc(var(--b)*-6);transform:rotate(140deg)}
+.lf2{width:calc(var(--b)*18);right:calc(var(--b)*-4);bottom:calc(var(--b)*-5);transform:rotate(-35deg)}
+
+/* ---------- LANDSCAPE board 150×100 ---------- */
+@media (min-aspect-ratio:1/1){
+ .hw{left:calc(var(--b)*55);top:calc(var(--b)*6);width:calc(var(--b)*40)}
+ .info{top:calc(var(--b)*60);gap:calc(var(--b)*1.8)}
+ h1{font-size:calc(var(--b)*9)}
+ .ticket{font-size:max(12px,calc(var(--b)*2.2))}
+ p{font-size:max(11px,calc(var(--b)*1.75))}
+ p .br{display:inline;height:auto}
+ .s-cat{left:calc(var(--b)*96.5);top:calc(var(--b)*4);width:calc(var(--b)*13)}
+ .s-plaid{left:calc(var(--b)*44);top:calc(var(--b)*11);width:calc(var(--b)*13)}
+ .s-navy{left:calc(var(--b)*107);top:calc(var(--b)*62);width:calc(var(--b)*12);transform:rotate(-5deg)}
+ .s-stars{left:calc(var(--b)*31);top:calc(var(--b)*63);width:calc(var(--b)*12);transform:rotate(6deg)}
+ .s-kira{display:block;left:calc(var(--b)*21);top:calc(var(--b)*31);width:calc(var(--b)*11);transform:rotate(-5deg)}
+ .s-heart{display:block;left:calc(var(--b)*117);top:calc(var(--b)*29);width:calc(var(--b)*11);transform:rotate(6deg)}
+ .lf3{display:block;width:calc(var(--b)*16);left:calc(var(--b)*-3);top:55%;transform:rotate(60deg)}
+ .lf1{width:calc(var(--b)*30);left:calc(var(--b)*-1);top:calc(var(--b)*-6)}
+ .lf2{width:calc(var(--b)*28);right:calc(var(--b)*0);bottom:calc(var(--b)*-6)}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
 </style></head><body>
-<svg width="0" height="0" style="position:absolute"><defs>
-<symbol id="sp" viewBox="0 0 20 20"><path d="M10 0C11 7 13 9 20 10 13 11 11 13 10 20 9 13 7 11 0 10 7 9 9 7 10 0z"/></symbol>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="leaf" viewBox="0 0 100 140"><path d="M50 136C8 100 0 48 50 4c50 44 42 96 0 132z"/><path d="M50 136C8 100 0 48 50 4z" fill="#ffffff14"/><path d="M50 134V14M50 50l-16-12M50 72l18-14M50 94l-20-14M50 112l16-12" stroke="#1f3624" stroke-width="2.2" fill="none" stroke-linecap="round"/></symbol>
+<symbol id="spk" viewBox="0 0 20 20"><path d="M10 1C11 7 13 9 19 10 13 11 11 13 10 19 9 13 7 11 1 10 7 9 9 7 10 1z" stroke="#2a221c" stroke-width="1.2" stroke-linejoin="round"/></symbol>
 <pattern id="st" width="34" height="34" patternUnits="userSpaceOnUse"><path d="M9 2l2.2 5 5.4.4-4.1 3.5 1.3 5.3L9 13.4 4.2 16.2l1.3-5.3L1.4 7.4l5.4-.4z" fill="#7a1d18" transform="rotate(12 9 9)"/><path d="M26 19l2.2 5 5.4.4-4.1 3.5 1.3 5.3-4.8-2.8-4.8 2.8 1.3-5.3-4.1-3.5 5.4-.4z" fill="#7a1d18" transform="rotate(-15 26 26)"/></pattern>
 </defs></svg>
-<main class="stage">
-<div class="leaf lf1"><svg class="lsvg" viewBox="0 0 100 140"><path d="M50 136C8 100 0 48 50 4c50 44 42 96 0 132z" fill="#3d6b45"/><path d="M50 136C8 100 0 48 50 4z" fill="#ffffff14"/><path d="M50 134V14M50 50l-16-12M50 72l18-14M50 94l-20-14M50 112l16-12" stroke="#1f3624" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg><svg class="bug b1" viewBox="0 0 40 40"><circle cx="20" cy="9" r="6" fill="#1a1410"/><circle cx="20" cy="22" r="13" fill="#c4362c"/><path d="M20 9v26" stroke="#1a1410" stroke-width="2"/><g fill="#1a1410"><circle cx="13" cy="18" r="2.6"/><circle cx="27" cy="18" r="2.6"/><circle cx="12" cy="27" r="2.3"/><circle cx="28" cy="27" r="2.3"/></g><circle cx="15" cy="15" r="2" fill="#fff8"/></svg>
-</div><div class="leaf lf2"><svg class="lsvg" viewBox="0 0 100 140"><path d="M50 136C8 100 0 48 50 4c50 44 42 96 0 132z" fill="#2f5a3a"/><path d="M50 136C8 100 0 48 50 4z" fill="#ffffff14"/><path d="M50 134V14M50 50l-16-12M50 72l18-14M50 94l-20-14M50 112l16-12" stroke="#1f3624" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg><svg class="bug b2" viewBox="0 0 40 50"><g stroke="#1a1410" stroke-width="2" fill="none" stroke-linecap="round"><path d="M16 12l-6-9M24 12l6-9M10 24H3M30 24h7M11 33l-7 5M29 33l7 5"/></g><ellipse cx="20" cy="14" rx="7" ry="5" fill="#1a1410"/><ellipse cx="20" cy="30" rx="11" ry="15" fill="#1a1410"/><path d="M20 16v28" stroke="#4a4038" stroke-width="1.5"/><ellipse cx="15" cy="25" rx="2" ry="5" fill="#ffffff30"/></svg>
-</div><svg class="leaf lf3" viewBox="0 0 100 140"><path d="M50 136C8 100 0 48 50 4c50 44 42 96 0 132z" fill="#8d9a6c"/><path d="M50 136C8 100 0 48 50 4z" fill="#ffffff14"/><path d="M50 134V14M50 50l-16-12M50 72l18-14M50 94l-20-14M50 112l16-12" stroke="#1f3624" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>
-  <div class="stamp mini m5 wide"><div class="art sage"><svg viewBox="0 0 80 100" width="100%" height="100%"><g fill="#f7efdc"><path d="M40 22c1 10 4 13 14 14-10 1-13 4-14 14-1-10-4-13-14-14 10-1 13-4 14-14z"/><path d="M20 60c.6 5 2 6.5 7 7-5 .5-6.4 2-7 7-.6-5-2-6.5-7-7 5-.5 6.4-2 7-7z"/><path d="M60 62c.6 5 2 6.5 7 7-5 .5-6.4 2-7 7-.6-5-2-6.5-7-7 5-.5 6.4-2 7-7z"/></g><text x="40" y="92" text-anchor="middle" font-family="Mochiy Pop One" font-size="8" fill="#2f4a35">きらきら</text></svg></div></div>
-  <div class="stamp mini m6 wide"><div class="art" style="background:#2c3450;background-image:linear-gradient(90deg,#f7efdc22 50%,transparent 50%),linear-gradient(#f7efdc22 50%,transparent 50%);background-size:14px 14px"><svg viewBox="0 0 80 100" width="100%" height="100%"><path d="M40 70C18 54 16 40 24 33c6-5 13-2 16 4 3-6 10-9 16-4 8 7 6 21-16 37z" fill="#cf5a4f" stroke="#f7efdc" stroke-width="2"/><text x="40" y="90" text-anchor="middle" font-family="Mochiy Pop One" font-size="8" fill="#f7efdc">すき</text></svg></div></div>
-  <div class="stamp mini m1"><div class="art plaid"></div></div>
-  <div class="stamp mini m2"><div class="art" style="background:#b5332b"><svg viewBox="0 0 80 100" width="100%" height="100%"><rect x="6" y="6" width="68" height="88" fill="none" stroke="#f7efdc" stroke-width="1.5" stroke-dasharray="4 3"/><path d="M14 72c0-18 10-30 26-30 4 0 6-8 10-10l3 9c8 3 13 12 13 31 0 6-4 8-10 8H22c-5 0-8-3-8-8z" fill="#f7efdc"/><path d="M47 42l2-9 6 10" fill="#f7efdc"/><path d="M50 55q2 2 4 0M58 55q2 2 4 0" stroke="#2a221c" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M48 64h16" stroke="#b5332b" stroke-width="2.5"/><circle cx="56" cy="66.5" r="1.8" fill="#d9a63a"/><path d="M20 30l2 5 5 1-5 2-2 5-2-5-5-2 5-1z" fill="#f7efdc"/><text x="40" y="90" text-anchor="middle" font-family="Mochiy Pop One" font-size="9" fill="#f7efdc">loaf</text></svg></div></div>
-  <div class="stamp mini m3"><div class="art stars"><svg width="100%" height="100%"><rect width="100%" height="100%" fill="url(#st)"/></svg></div></div>
-  <div class="stamp mini m4"><div class="art navy"><div class="t" style="color:var(--mus)">★</div></div></div>
 
-  <div class="hw"><div class="stamp hero">
-    <div class="art gingham">
+<div class="leaf lf1" aria-hidden="true"><svg fill="#3d6b45"><use href="#leaf"/></svg><svg class="bug" viewBox="0 0 40 40"><circle cx="20" cy="9" r="6" fill="#1a1410"/><circle cx="20" cy="22" r="13" fill="#c4362c"/><path d="M20 9v26" stroke="#1a1410" stroke-width="2"/><g fill="#1a1410"><circle cx="13" cy="18" r="2.6"/><circle cx="27" cy="18" r="2.6"/><circle cx="12" cy="27" r="2.3"/><circle cx="28" cy="27" r="2.3"/></g><circle cx="15" cy="15" r="2" fill="#fff8"/></svg></div>
+<div class="leaf lf2" aria-hidden="true"><svg fill="#2f5a3a"><use href="#leaf"/></svg><svg class="bug b2" viewBox="0 0 40 50"><g stroke="#1a1410" stroke-width="2" fill="none" stroke-linecap="round"><path d="M16 12l-6-9M24 12l6-9M10 24H3M30 24h7M11 33l-7 5M29 33l7 5"/></g><ellipse cx="20" cy="14" rx="7" ry="5" fill="#1a1410"/><ellipse cx="20" cy="30" rx="11" ry="15" fill="#1a1410"/><path d="M20 16v28" stroke="#4a4038" stroke-width="1.5"/><ellipse cx="15" cy="25" rx="2" ry="5" fill="#ffffff30"/></svg></div>
+<div class="leaf lf3" aria-hidden="true"><svg fill="#8d9a6c"><use href="#leaf"/></svg></div>
+
+<main class="board">
+  <div class="stamp s-plaid" aria-hidden="true"><div class="art plaid"></div></div>
+  <div class="stamp s-navy" aria-hidden="true"><div class="art navy"><svg viewBox="0 0 80 100"><path d="M40 38l4 9 10 1-8 6 3 10-9-6-9 6 3-10-8-6 10-1z" fill="#d9a63a"/></svg></div></div>
+  <div class="stamp s-stars" aria-hidden="true"><div class="art grey"><svg><rect width="100%" height="100%" fill="url(#st)"/></svg></div></div>
+  <div class="stamp s-kira" aria-hidden="true"><div class="art sage"><svg viewBox="0 0 80 100"><g fill="#f7efdc"><path d="M40 22c1 10 4 13 14 14-10 1-13 4-14 14-1-10-4-13-14-14 10-1 13-4 14-14z"/><path d="M20 60c.6 5 2 6.5 7 7-5 .5-6.4 2-7 7-.6-5-2-6.5-7-7 5-.5 6.4-2 7-7z"/><path d="M60 62c.6 5 2 6.5 7 7-5 .5-6.4 2-7 7-.6-5-2-6.5-7-7 5-.5 6.4-2 7-7z"/></g><text x="40" y="92" text-anchor="middle" font-family="Mochiy Pop One" font-size="8" fill="#2f4a35">きらきら</text></svg></div></div>
+  <div class="stamp s-heart" aria-hidden="true"><div class="art navygh"><svg viewBox="0 0 80 100"><path d="M40 70C18 54 16 40 24 33c6-5 13-2 16 4 3-6 10-9 16-4 8 7 6 21-16 37z" fill="#cf5a4f" stroke="#f7efdc" stroke-width="2"/><text x="40" y="90" text-anchor="middle" font-family="Mochiy Pop One" font-size="8" fill="#f7efdc">すき</text></svg></div></div>
+
+  <div class="hw">
+    <div class="stamp hero"><div class="art gingham">
       <span class="val">01円</span><span class="jp">制作中</span>
-      <img src="assets/me.png" alt="Manasa">
-    </div>
+      <img src="assets/me.png" alt="Manasa giving a thumbs up">
+    </div></div>
+    <div class="tape"></div>
+    <svg class="post" viewBox="-60 0 120 60" aria-hidden="true"><g fill="none" stroke="#9b2a24" stroke-width="2"><circle cx="30" cy="30" r="26"/><circle cx="30" cy="30" r="19"/><path d="M60 18q7-5 14 0t14 0 14 0 14 0M60 30q7-5 14 0t14 0 14 0 14 0M60 42q7-5 14 0t14 0 14 0 14 0" transform="translate(-118 0)"/></g><text x="30" y="27" text-anchor="middle" font-size="7" font-family="Zen Maru Gothic" font-weight="700" fill="#9b2a24">MANASA</text><text x="30" y="37" text-anchor="middle" font-size="6.5" font-family="Zen Maru Gothic" fill="#9b2a24">12.2026</text></svg>
+    <svg class="sk" style="left:calc(var(--b)*-5);top:-4%;fill:#f7efdc"><use href="#spk"/></svg>
+    <svg class="sk" style="right:calc(var(--b)*-3);top:-3%;fill:#d9a63a;animation-delay:.9s"><use href="#spk"/></svg>
+    <svg class="sk" style="left:calc(var(--b)*-4);bottom:-3%;width:calc(var(--b)*3);fill:#cf5a4f;animation-delay:1.6s"><use href="#spk"/></svg>
   </div>
-    <div class="deco tape"></div>
-    <svg class="deco post" viewBox="0 0 120 60"><g fill="none" stroke="#9b2a24" stroke-width="2"><circle cx="30" cy="30" r="26"/><circle cx="30" cy="30" r="19"/><path d="M60 18q7-5 14 0t14 0 14 0 14 0M60 30q7-5 14 0t14 0 14 0 14 0M60 42q7-5 14 0t14 0 14 0 14 0"/></g><text x="30" y="27" text-anchor="middle" font-size="7" font-family="Zen Maru Gothic" font-weight="700" fill="#9b2a24">MANASA</text><text x="30" y="37" text-anchor="middle" font-size="6.5" font-family="Zen Maru Gothic" fill="#9b2a24">12.2026</text></svg>
-    <svg class="deco sk" viewBox="0 0 20 20" style="left:calc(var(--u)*-5);top:18%"><path d="M10 1C11 7 13 9 19 10 13 11 11 13 10 19 9 13 7 11 1 10 7 9 9 7 10 1z" fill="#f7efdc" stroke="#2a221c" stroke-width="1.2" stroke-linejoin="round"/></svg><svg class="deco sk" viewBox="0 0 20 20" style="right:calc(var(--u)*-4.5);top:4%;animation-delay:.9s"><path d="M10 1C11 7 13 9 19 10 13 11 11 13 10 19 9 13 7 11 1 10 7 9 9 7 10 1z" fill="#d9a63a" stroke="#2a221c" stroke-width="1.2" stroke-linejoin="round"/></svg><svg class="deco sk" viewBox="0 0 20 20" style="left:calc(var(--u)*-3);bottom:-2%;width:calc(var(--u)*3);animation-delay:1.6s"><path d="M10 1C11 7 13 9 19 10 13 11 11 13 10 19 9 13 7 11 1 10 7 9 9 7 10 1z" fill="#cf5a4f" stroke="#2a221c" stroke-width="1.2" stroke-linejoin="round"/></svg>
-  </div>
+
+  <div class="stamp s-cat" aria-hidden="true"><div class="art red"><svg viewBox="0 0 80 100"><rect x="6" y="6" width="68" height="88" fill="none" stroke="#f7efdc" stroke-width="1.5" stroke-dasharray="4 3"/><path d="M14 72c0-18 10-30 26-30 4 0 6-8 10-10l3 9c8 3 13 12 13 31 0 6-4 8-10 8H22c-5 0-8-3-8-8z" fill="#f7efdc"/><path d="M47 42l2-9 6 10" fill="#f7efdc"/><path d="M50 55q2 2 4 0M58 55q2 2 4 0" stroke="#2a221c" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M48 64h16" stroke="#b5332b" stroke-width="2.5"/><circle cx="56" cy="66.5" r="1.8" fill="#d9a63a"/><path d="M20 30l2 5 5 1-5 2-2 5-2-5-5-2 5-1z" fill="#f7efdc"/><text x="40" y="90" text-anchor="middle" font-family="Mochiy Pop One" font-size="9" fill="#f7efdc">loaf</text></svg></div></div>
 
   <div class="info">
     <h1>Manasa</h1>
-    <div class="ticket"><span>work in progress</span></div>
-    <p>coming together slowly · <a href="https://github.com/manasa-sara">github/manasa-sara</a></p>
+    <div class="ticket">work in progress</div>
+    <p>coming together slowly <span class="br"></span><a href="https://github.com/manasa-sara">github/manasa-sara</a></p>
   </div>
-</main></body></html>
+</main>
+</body></html>
